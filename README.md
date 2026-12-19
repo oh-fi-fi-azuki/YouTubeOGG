@@ -17,6 +17,7 @@ YouTubeの音声を、**OGG / Opus / M4A / MP3** へ高速で変換するWindows
 | `YouTubeOGG-extension-brave.zip` | Brave版拡張機能です |
 | `YouTubeOGG-extension-firefox.zip` | Firefox版拡張機能です |
 | `YouTubeOGG.apk` | Android版アプリです（Android 10以降） |
+| `YouTubeOGG.ipa` | iOS版アプリです（iOS 16以降、要署名） |
 
 ## 使い方（本体アプリ）
 
@@ -50,8 +51,22 @@ YouTubeの音声を、**OGG / Opus / M4A / MP3** へ高速で変換するWindows
 YouTubeアプリの共有メニューから「YouTubeOGG 高速変換」を選ぶことでも変換できます。
 なお、Android版のOGGは端末によりOpus音声のOGGになる場合があります。MP3も端末により変換できない場合があり、その場合はM4Aをお試しください。
 
-iOS版（IPA）につきましては、Appleの署名が必要なため現在配布しておりません。
-iPhoneではWindows版・ブラウザ拡張機能をご利用ください。
+### iOS版のインストール方法（署名について）
+
+iOS版はAppleの仕組み上、インストールする方のApple IDで署名する必要があります。
+[AltStore](https://altstore.io/) または [SideStore](https://sidestore.io/) をお使いいただくと、無料のApple IDで署名してインストールできます。
+
+1. AltStore / SideStore をiPhoneにインストールしてください（公式サイトの手順に従ってください）。
+2. AltStoreの「ソース」から、以下のソースURLを追加してください。
+
+   `https://raw.githubusercontent.com/oh-fi-fi-azuki/YouTubeOGG/main/altstore-source.json`
+
+3. ソース内の「YouTubeOGG 高速変換」を選び、インストールしてください。署名はAltStoreが自動で行います。
+4. アプリを開き、URLを貼り付けて形式を選んで「変換する」を押してください。
+   変換したファイルはファイルアプリの「このiPhone内 / YouTubeOGG」に保存されます。
+
+なお、無料Apple IDでの署名は7日間有効です。AltStore / SideStore が自動で再署名いたしますので、同じWi-Fi環境などで定期的に更新されるようにしておくと安心です。
+`YouTubeOGG.ipa` を直接ダウンロードして、AltStore / SideStore から読み込む方法でもインストールできます。
 
 ## 形式の選び方
 
