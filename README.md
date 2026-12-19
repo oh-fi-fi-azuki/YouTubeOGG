@@ -18,6 +18,8 @@ YouTubeの音声を、**OGG / Opus / M4A / MP3** へ高速で変換するWindows
 | `YouTubeOGG-extension-firefox.zip` | Firefox版拡張機能です |
 | `YouTubeOGG.apk` | Android版アプリです（Android 10以降） |
 | `YouTubeOGG.ipa` | iOS版アプリです（iOS 16以降、要署名） |
+| `YouTubeOGG-distribution.zip` | 配布物一式です（全プラットフォーム分入り） |
+| `YouTubeOGG-source.zip` | ソースコード一式です（Windows / Android / iOS） |
 
 ## 使い方（本体アプリ）
 
