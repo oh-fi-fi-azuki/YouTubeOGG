@@ -251,7 +251,6 @@ final class Converter: ObservableObject {
             AVLinearPCMBitDepthKey: 16,
             AVLinearPCMIsFloatKey: false,
             AVLinearPCMIsBigEndianKey: false,
-            AVLinearPCMIsNonInterleavedKey: false,
         ]
         let output = AVAssetReaderTrackOutput(track: track, outputSettings: settings)
         reader.add(output)
