@@ -70,6 +70,7 @@ jobs:
 
       - name: Build app and package unsigned IPA
         run: |
+          exec > >(tee -a "$GITHUB_WORKSPACE/app.log") 2>&1
           set -euxo pipefail
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           mkdir -p build/Payload/YouTubeOGG.app
@@ -97,5 +98,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tail -n 200 encoder.log > ios-build-failed.txt || echo "no log" > ios-build-failed.txt
+          (tail -n 100 encoder.log; echo ---APP---; tail -n 200 app.log) > ios-build-failed.txt || echo "no log" > ios-build-failed.txt
           gh release upload v1.2.0 ios-build-failed.txt --clobber || true
