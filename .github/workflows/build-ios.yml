@@ -18,6 +18,7 @@ jobs:
 
       - name: Build audio encoder libraries
         run: |
+          exec > >(tee -a "$GITHUB_WORKSPACE/encoder.log") 2>&1
           set -euxo pipefail
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           export CC="xcrun --sdk iphoneos clang -arch arm64"
@@ -89,5 +90,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          echo "iOS build failed. See Actions run ${{ github.run_id }} for details." > ios-build-failed.txt
+          tail -n 200 encoder.log > ios-build-failed.txt || echo "no log" > ios-build-failed.txt
           gh release upload v1.2.0 ios-build-failed.txt --clobber || true
