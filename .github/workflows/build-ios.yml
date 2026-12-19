@@ -76,7 +76,7 @@ jobs:
           mkdir -p build/Payload/YouTubeOGG.app
           xcrun --sdk iphoneos clang -arch arm64 -isysroot "$SDK" -miphoneos-version-min=16.0 -O2 \
             -I build-libs/include -I build-libs/include/opus -c ios/EncoderShim.c -o build/EncoderShim.o
-          xcrun --sdk iphoneos swiftc -target arm64-apple-ios16.0 -sdk "$SDK" -O \
+          xcrun --sdk iphoneos swiftc -parse-as-library -target arm64-apple-ios16.0 -sdk "$SDK" -O \
             -import-objc-header ios/EncoderShim.h \
             ios/YouTubeOGGApp.swift build/EncoderShim.o \
             -L build-libs/lib -lvorbisenc -lvorbis -logg -lopusenc -lopus -lmp3lame -lm \
