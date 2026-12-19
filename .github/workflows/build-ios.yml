@@ -34,19 +34,30 @@ jobs:
           export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig"
           build_lib() {
             dir=$1; shift
+            subdir=""
+            if [ "$1" = "--subdir" ]; then subdir=$2; shift 2; fi
             cd "$dir"
             ./configure --host=aarch64-apple-darwin --prefix="$PREFIX" \
               --disable-shared --enable-static "$@" \
               CFLAGS="$CFLAGS -I$PREFIX/include" LDFLAGS="$LDFLAGS -L$PREFIX/lib"
-            make -j3
-            make install
+            if [ -n "$subdir" ]; then
+              make -j3 -C "$subdir"
+              make -C "$subdir" install
+              make install-data-am 2>/dev/null || true
+            else
+              make -j3
+              make install
+            fi
             cd ..
           }
           build_lib libogg-1.3.5
-          build_lib libvorbis-1.3.7 --with-ogg="$PREFIX"
+          build_lib libvorbis-1.3.7 --subdir lib --with-ogg="$PREFIX"
           build_lib opus-1.5.2 --disable-doc --disable-extra-programs
           build_lib libopusenc-0.2.1 --disable-doc --disable-examples
-          build_lib lame-3.100 --disable-frontend --disable-decoder
+          build_lib lame-3.100 --subdir libmp3lame --disable-frontend --disable-decoder --disable-analyzer-hooks
+          mkdir -p "$PREFIX/include/vorbis" "$PREFIX/include/lame"
+          cp libvorbis-1.3.7/include/vorbis/*.h "$PREFIX/include/vorbis/"
+          cp lame-3.100/include/lame.h "$PREFIX/include/lame/"
           ls -lh "$PREFIX/lib"
 
       - name: Build app and package unsigned IPA
