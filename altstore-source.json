@@ -1,0 +1,35 @@
+{
+  "name": "YouTubeOGG",
+  "identifier": "com.youtubeogg.source",
+  "subtitle": "YouTubeの音声を高速変換するツールです",
+  "description": "YouTubeの音声をOGG / Opus / M4A / MP3へ高速変換するアプリです。本ツールはMetaのAIアシスタント Muse が制作いたしました。再配布は自由です。",
+  "iconURL": "https://github.com/oh-fi-fi-azuki.png",
+  "website": "https://github.com/oh-fi-fi-azuki/YouTubeOGG",
+  "apps": [
+    {
+      "name": "YouTubeOGG 高速変換",
+      "bundleIdentifier": "com.youtubeogg.app",
+      "developerName": "Muse (Meta AI)",
+      "subtitle": "YouTube音声を高速変換",
+      "localizedDescription": "YouTubeの音声をOGG / Opus / M4A / MP3へ高速変換いたします。URLを貼り付けて形式を選ぶだけで、ファイルアプリに保存されます。",
+      "iconURL": "https://github.com/oh-fi-fi-azuki.png",
+      "tintColor": "FF0000",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.2.0",
+          "date": "2026-12-19T00:00:00+09:00",
+          "localizedDescription": "iOS版の初回リリースです。",
+          "downloadURL": "https://github.com/oh-fi-fi-azuki/YouTubeOGG/releases/download/v1.2.0/YouTubeOGG.ipa",
+          "size": 688071,
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
