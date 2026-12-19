@@ -35,7 +35,7 @@ jobs:
           build_lib() {
             dir=$1; shift
             subdir=""
-            if [ "$1" = "--subdir" ]; then subdir=$2; shift 2; fi
+            if [ "${1:-}" = "--subdir" ]; then subdir=$2; shift 2; fi
             cd "$dir"
             ./configure --host=aarch64-apple-darwin --prefix="$PREFIX" \
               --disable-shared --enable-static "$@" \
