@@ -316,7 +316,10 @@ struct ContentView: View {
                             .sheet(isPresented: $showShare) { ShareSheet(items: [f]) }
                     }
                 }
-                Section(footer: Text("本ツールはMetaのAIアシスタント Muse が制作いたしました。再配布は自由です。")) {}
+                Section(header: Text("出力先"), footer: Text("本ツールはMetaのAIアシスタント Muse が制作いたしました。再配布は自由です。")) {
+                    Text("ファイルアプリの「このiPhone内 / YouTubeOGG」フォルダに保存されます。変換後は「共有・保存」ボタンからも送れます。")
+                        .font(.footnote)
+                }
             }
             .navigationTitle("YouTubeOGG 高速変換")
             .onAppear {
