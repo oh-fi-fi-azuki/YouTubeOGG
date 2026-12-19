@@ -16,6 +16,7 @@ YouTubeの音声を、**OGG / Opus / M4A / MP3** へ高速で変換するWindows
 | `YouTubeOGG-extension-edge.zip` | Edge版拡張機能です |
 | `YouTubeOGG-extension-brave.zip` | Brave版拡張機能です |
 | `YouTubeOGG-extension-firefox.zip` | Firefox版拡張機能です |
+| `YouTubeOGG.apk` | Android版アプリです（Android 10以降） |
 
 ## 使い方（本体アプリ）
 
@@ -38,6 +39,19 @@ YouTubeの音声を、**OGG / Opus / M4A / MP3** へ高速で変換するWindows
    ツールバーのアイコンからも、形式やビットレートを選んで変換できます。
 
 一度設定していただければ、次回からは exe を起動しなくても、拡張機能からそのまま変換できます。
+
+## 使い方（Android版）
+
+1. `YouTubeOGG.apk` をダウンロードしてインストールしてください。
+   初回は「提供元不明のアプリ」の許可を求められる場合があります。
+2. アプリを開き、URLを貼り付けて形式を選んで「変換する」を押してください。
+3. 変換したファイルは、ダウンロードフォルダ内の `YouTubeOGG` フォルダに保存されます。
+
+YouTubeアプリの共有メニューから「YouTubeOGG 高速変換」を選ぶことでも変換できます。
+なお、Android版のOGGは端末によりOpus音声のOGGになる場合があります。MP3も端末により変換できない場合があり、その場合はM4Aをお試しください。
+
+iOS版（IPA）につきましては、Appleの署名が必要なため現在配布しておりません。
+iPhoneではWindows版・ブラウザ拡張機能をご利用ください。
 
 ## 形式の選び方
 
@@ -75,7 +89,7 @@ A. exeの「変換」タブから変更できます。拡張機能からの変�
 
 ## 注意事項
 
-- 本ツールはWindows専用です。
+- 本体アプリはWindows用、Android版はAndroid 10以降用です。
 - 初回起動時に変換用ツールを自動でダウンロードいたします（約60MB）。
 - 変換した音声の利用につきましては、各自の責任でお願いいたします。著作権者の許可なく再配布等を行わないでください。
 
